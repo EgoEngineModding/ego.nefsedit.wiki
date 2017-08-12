@@ -1,0 +1,122 @@
+# Overview
+This is what is currently known about the NeFS format.
+
+The NeFS archive is broken into multiple sections:
+
+| Part | Description |
+|:-----|:------------|
+| Header Intro | Archive overview; offsets to other parts |
+| Header Part 1 | Item metadata: offsets to additional metadata and to the actual compressed data within the archive |
+| Header Part 2 | Item metadata: details about item's extracted state (e.g. a file's extracted size, filename, etc.) |
+| Header Part 3 | Table of filename and directory name strings |
+| Header Part 4 | Compressed sizes/offsets for the chunks of data for each item in the archive |
+| Header Part 5 | Item metadata: unknown |
+| Header Part 6 | Item metadata: unknown |
+| Header Part 7 | Unknown data |
+| Compressed file data | The chunks of compressed data for the files in the archive |
+
+An "item" is either a file or directory within the archive. Directories don't have any compressed data, but have metadata entries in the header just like files do.
+
+# Header Intro
+
+| Start* | End*   |  Length | Description | Notes |
+|:-----|:-----|:--------|-------------|-------|
+| 0x00 | 0x03 | 0x04    | Magic #     | 4E 65 46 53 (ASCI: "NeFS"); 0x5346654E |
+| 0x04 | 0x23 | 0x20    | Expected hash SHA-256 value |  |
+| 0x24 | 0x063 | 0x40    | Unknown, some kind of constant hex ascii string | |
+| 0x64 | 0x67 | 0x04    | Header size | |
+| 0x68 | 0x6B | 0x04    | Unknown | Potentially constant 0x20000 |
+| 0x6C | 0x6F | 0x04    | Unknown | |
+| 0x70 | 0x77 | 0x08    | Unknown | Potentially constant 7F 55 12 00 7A 6C 69 62; last four bytes are "zlib" |
+| 0x78 | 0x7F | 0x08    | Unknown | |
+| 0x80 | 0x83 | 0x04    | Unknown | |
+| 0x84 | 0x87 | 0x04    | Offset to Header Part 1 | Compressed item metadata |
+| 0x88 | 0x8B | 0x04    | Offset into Header Part 5 | Not sure exactly what this is used for | |
+| 0x8C | 0x8F | 0x04    | Offset to Header Part 2 | Extracted item metadata |
+| 0x90 | 0x93 | 0x04    | Offset to Header Part 6 | |
+| 0x94 | 0x97 | 0x04    | Offset to Header Part 3 | Filename strings table |
+| 0x98 | 0x9B | 0x04    | Offset to Header Part 4 | Chunk sizes/offsets |
+| 0x9C | 0x9F | 0x04    | Offset to Header Part 5 | |
+| 0xA0 | 0xA3 | 0x04    | Offset to Header Part 7 | ??? not completely sure |
+| 0xA4 | 0xFF | 0x5C    | Unknown chunk of data | |
+
+*Offsets are absolute.
+
+## 0x0004 - Expected hash
+
+The expected hash value is a SHA-256 hash of the following data:
+- Offset: 0x00; Length: 0x04 bytes
+- Offset: 0x24; Length: (Header Size - 0x24)
+
+In other words, this is a hash of the header, without the expected hash.
+
+## 0x0024 - Unkonw hex ascii string
+
+Don't know what this is for.
+
+> 31 30 37 39 32 34 41 30 35 39 45 35 30 38 36 35 44 33 32 39 41 36 30 42 44 30 38 32 37 45 30 45 34 33 36 36 33 37 30 35 30 37 45 39 33 39 31 43 33 31 43 33 43 33 33 36 41 38 43 31 38 36 30 33
+> "107924A059E50865D329A60BD0827E0E4366370507E9391C31C3C336A8C18603"
+
+## 0x0064 - Header Size
+
+Size of the archive's header. Used in expected header hash calculation.
+
+> NOTE: The end of the header (computed using the Header Size value) seems to fall inside of Header Part 7, which is unknown data.
+
+# Header Part 1
+
+Contains entries for each item (file or directory) in the archive, ordered by the item's id. Each item has the following entry:
+
+| Start* | Length | Description | Notes |
+|:-------|:-------|:------------|:------|
+| 0x00   | 0x04   | Offset to compressed data | |
+| 0x04   | 0x04   | Unknown value | Usually 0, except for last few entries in game.nefs |
+| 0x08   | 0x04   | Offset into Header Part 2 | Must scale this value by 0x14 bytes |
+| 0x0c   | 0x04   | Offset into Header Part 4 | Must scale this value by 0x04 bytes |
+| 0x10   | 0x04   | Item id | |
+
+*Offsets are relative to the start of the item's Part 1 entry.
+
+# Header Part 2 
+
+Contains entries for each item in the archive, ordered by the item's id. Each item has the following entry:
+
+| Start* | Length | Description | Notes |
+|:-------|:-------|:------------|:------|
+| 0x00   | 0x04   | Directory id (id of the item that is the parent of this item) | |
+| 0x04   | 0x04   | Id of the first child of this item | Only directories can have children |
+| 0x08   | 0x04   | Offset into Header Part 3 where this item's filename/directory name string starts | |
+| 0x0c   | 0x04   | Extracted size of file | Will be 0 for directories |
+| 0x10   | 0x04   | Item id | |
+
+*Offsets are relative to the start of the item's Part 2 entry.
+
+# Header Part 3
+
+Contains array of null-terminated strings. These are the filenames/directory names of the items in the archive. Each item's Header Part 2 entry has the appropriate offset into this array.
+
+# Header Part 4
+
+Contains an array of cumulative chunk sizes for each file in the archive.
+
+When a file is compressed to be put in the archive:
+- It is split into chunks of size 0x10000.
+- Each chunk is compressed using Deflate compression.
+- The compressed chunks are them put into the archive.
+
+So an entry for an item in Header Part 4 looks like this (where _n_ is the number of chunks):
+
+| Start* | Length | Description |
+|:-------|:-------|:------------|
+| 0x00   | 0x04   | Size of compressed chunk 1 |
+| 0x04   | 0x04   | Size of compressed chunk 1 + 2 |
+| ((_n_ - 1) * 0x04) | 0x04   | Size of compressed chunk 1 + 2 + ... + _n_ |
+
+The last value in the entry will be the total size of the compressed data in the archive for that item.
+
+# Header Part 5
+
+| Start* | Length | Description |
+|:-------|:-------|:------------|
+| 0x00   | 0x04   | Size of compressed chunk 1 |
+| 0x04   | 0x04   | Size of compressed chunk 1 + 2 |
