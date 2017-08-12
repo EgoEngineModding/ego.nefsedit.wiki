@@ -69,8 +69,7 @@ Contains entries for each item (file or directory) in the archive. Each item has
 
 | Start* | Length | Description | Notes |
 |:-------|:-------|:------------|:------|
-| 0x00   | 0x04   | Offset to compressed data | |
-| 0x04   | 0x04   | Unknown value | Usually 0, except for last few entries in game.nefs |
+| 0x00   | 0x08   | Offset to compressed data | |
 | 0x08   | 0x04   | Offset into Header Part 2 | Must scale this value by 0x14 bytes |
 | 0x0c   | 0x04   | Offset into Header Part 4 | Must scale this value by 0x04 bytes |
 | 0x10   | 0x04   | Item id | |
