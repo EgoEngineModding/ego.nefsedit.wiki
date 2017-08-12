@@ -102,7 +102,7 @@ Contains an array of cumulative chunk sizes for each file in the archive.
 When a file is compressed to be put in the archive:
 - It is split into chunks of size 0x10000.
 - Each chunk is compressed using Deflate compression.
-- The compressed chunks are them put into the archive.
+- The compressed chunks are then put into the archive.
 
 So an entry for an item in Header Part 4 looks like this (where _n_ is the number of chunks):
 
@@ -117,6 +117,8 @@ So an entry for an item in Header Part 4 looks like this (where _n_ is the numbe
 The last value in the entry will be the total size of the compressed data in the archive for that item.
 
 # Header Part 5
+
+Part 5 has the following layout:
 
 | Start* | Length | Description |
 |:-------|:-------|:------------|
