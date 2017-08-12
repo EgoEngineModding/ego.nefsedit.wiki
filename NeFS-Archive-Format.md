@@ -155,4 +155,4 @@ Unknown data. Seems to be ignored by the game (at least for car nefs). NeFS Edit
 
 # Compressed File Data
 
-The compressed chunks of data for each file in the archive.
+Contains the compressed chunks of data for each file in the archive.
