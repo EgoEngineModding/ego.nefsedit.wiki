@@ -65,7 +65,7 @@ Size of the archive's header. Used in expected header hash calculation.
 
 # Header Part 1
 
-Contains entries for each item (file or directory) in the archive, ordered by the item's id. Each item has the following entry:
+Contains entries for each item (file or directory) in the archive. Each item has the following entry:
 
 | Start* | Length | Description | Notes |
 |:-------|:-------|:------------|:------|
@@ -79,7 +79,7 @@ Contains entries for each item (file or directory) in the archive, ordered by th
 
 # Header Part 2 
 
-Contains entries for each item in the archive, ordered by the item's id. Each item has the following entry:
+Contains entries for each item in the archive. Each item has the following entry:
 
 | Start* | Length | Description | Notes |
 |:-------|:-------|:------------|:------|
@@ -112,11 +112,45 @@ So an entry for an item in Header Part 4 looks like this (where _n_ is the numbe
 | 0x04   | 0x04   | Size of compressed chunk 1 + 2 |
 | ((_n_ - 1) * 0x04) | 0x04   | Size of compressed chunk 1 + 2 + ... + _n_ |
 
+*Offsets are relative to the start of the item's Part 4 entry.
+
 The last value in the entry will be the total size of the compressed data in the archive for that item.
 
 # Header Part 5
 
 | Start* | Length | Description |
 |:-------|:-------|:------------|
-| 0x00   | 0x04   | Size of compressed chunk 1 |
-| 0x04   | 0x04   | Size of compressed chunk 1 + 2 |
+| 0x00   | 0x08   | Total size of NeFS archive |
+| 0x08   | Variable | Part 5 entries for items |
+
+*Offsets are relative to the start of Header Part 5.
+
+Each item has the following entry:
+
+| Start* | Length | Description |
+|:-------|:-------|:------------|
+| 0x00   | 0x01   | Unknown |
+| 0x01   | 0x01   | Unknown |
+| 0x02   | 0x01   | Unknown |
+| 0x03   | 0x01   | Unknown |
+
+*Offsets are relative to the start of the item's Part 5 entry.
+
+# Header Part 6
+
+Contains entries for each item in the archive. Each item has the following entry:
+
+| Start* | Length | Description |
+|:-------|:-------|:------------|
+| 0x00   | 0x04   | Unknown |
+| 0x04   | 0x04   | Unknown |
+
+*Offsets are relative to the start of the item's Part 6 entry.
+
+# Header Part 7
+
+Unknown data. Seems to be ignored by the game (at least for car nefs). NeFS Edit is currently writing this data as 0. It falls between Header Part 6 and the start of the first item's compressed data. It straddles the "Header Size" barrier that is used when performing a hash check of the header. So I'm not sure how much of this is actually part of the header or not. Needs investigated.
+
+# Compressed File Data
+
+The compressed chunks of data for each file in the archive.
