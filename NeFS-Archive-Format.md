@@ -62,7 +62,7 @@ Don't know what this is for.
 
 Size of the archive's header. Used in expected header hash calculation.
 
-> NOTE: The end of the header (computed using the Header Size value) seems to fall inside of Header Part 7, which is unknown data.
+> NOTE: The end of the header (computed using the Header Size value) seems to fall inside of Header Part 8, which is unknown data.
 
 # Header Part 1
 
