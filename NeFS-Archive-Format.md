@@ -116,6 +116,8 @@ So an entry for an item in Header Part 4 looks like this (where _n_ is the numbe
 
 The last value in the entry will be the total size of the compressed data in the archive for that item.
 
+At the end of part 4, there are four bytes of unknown data, potentially the size of the largest compressed file?
+
 # Header Part 5
 
 Part 5 has the following layout:
