@@ -27,7 +27,7 @@ An "item" is either a file or directory within the archive. Directories don't ha
 | 0x24 | 0x063 | 0x40    | An 256-bit key for AES ECB encryption, stored as a hex ascii string | |
 | 0x64 | 0x67 | 0x04    | Header size | |
 | 0x68 | 0x6B | 0x04    | Unknown | Potentially constant 0x20000 |
-| 0x6C | 0x6F | 0x04    | Unknown | |
+| 0x6C | 0x6F | 0x04    | Number of items in the archive | |
 | 0x70 | 0x77 | 0x08    | Unknown | Potentially constant 7F 55 12 00 7A 6C 69 62; last four bytes are "zlib" |
 | 0x78 | 0x7F | 0x08    | Unknown | |
 | 0x80 | 0x83 | 0x04    | Unknown | |
