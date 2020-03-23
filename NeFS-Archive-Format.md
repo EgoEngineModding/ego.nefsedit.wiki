@@ -42,7 +42,7 @@ For encrypted headers, this section is encrypted using an RSA-1024 scheme.
   * valid data -> decrypt w/ private key -> scrambled data
 * To "decrypt", an RSA-1024 public key is used. Technically this is considered an _encrypt_ operation:
   * scrambled data -> encrypt with public key -> valid data
-* No padding is used.
+* No padding is used. Exponent is 65537.
 * For DiRT Rally 2, the public key is stored in the main game executable.
 
 ## Offsets
