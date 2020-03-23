@@ -20,6 +20,10 @@ An "item" is either a file or directory within the archive. Directories don't ha
 
 # Header Intro
 
+## Preamble
+
+The first 0x80 bytes of the header contain size, encryption, and verification information.
+
 | Start* | End*   |  Length | Description | Notes |
 |:-----|:-----|:--------|-------------|-------|
 | 0x00 | 0x03 | 0x04    | Magic #     | 4E 65 46 53 (ASCII: "NeFS"); 0x5346654E |
@@ -30,6 +34,23 @@ An "item" is either a file or directory within the archive. Directories don't ha
 | 0x6C | 0x6F | 0x04    | Number of items in the archive | |
 | 0x70 | 0x77 | 0x08    | Unknown | Potentially constant 7F 55 12 00 7A 6C 69 62; last four bytes are "zlib" |
 | 0x78 | 0x7F | 0x08    | Unknown | |
+
+*Offsets are absolute.
+
+For encrypted headers, this section is encrypted using an RSA-1024 scheme.
+* The first 0x80 bytes are "encrypted" with an RSA private key. Technically this is considered a _decrypt_ operation:
+  * valid data -> decrypt w/ private key -> scrambled data
+* To "decrypt", an RSA-1024 public key is used. Technically this is considered an _encrypt_ operation:
+  * scrambled data -> encrypt with public key -> valid data
+* No padding is used.
+* For DiRT Rally 2, the public key is stored in the main game executable.
+
+## Offsets
+
+The second part of the header intro contains offsets to other header parts.
+
+| Start* | End*   |  Length | Description | Notes |
+|:-----|:-----|:--------|-------------|-------|
 | 0x80 | 0x83 | 0x04    | Unknown | |
 | 0x84 | 0x87 | 0x04    | Offset to Header Part 1 | Compressed item metadata |
 | 0x88 | 0x8B | 0x04    | Offset to Header Part 6 | Additional item metadata |
@@ -42,6 +63,8 @@ An "item" is either a file or directory within the archive. Directories don't ha
 | 0xA4 | 0xFF | 0x5C    | Unknown chunk of data | |
 
 *Offsets are absolute.
+
+For encrypted headers, this section is encrypted using AES-256. The key is stored in the preamble of the header intro.
 
 ## 0x0004 - Expected hash
 
