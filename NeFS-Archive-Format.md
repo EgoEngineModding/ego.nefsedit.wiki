@@ -5,7 +5,8 @@ The NeFS archive is broken into multiple sections:
 
 | Part | Description |
 |:-----|:------------|
-| Header Intro | Archive overview; offsets to other parts |
+| Header Intro | Archive overview; encryption and verification info |
+| Header Intro Table of Contents | Offsets to other header parts |
 | Header Part 1 | Item metadata: offsets to additional metadata and to the actual compressed data within the archive |
 | Header Part 2 | Item metadata: details about item's extracted state (e.g. a file's extracted size, filename, etc.) |
 | Header Part 3 | Table of filename and directory name strings |
@@ -19,8 +20,6 @@ The NeFS archive is broken into multiple sections:
 An "item" is either a file or directory within the archive. Directories don't have any compressed data, but have metadata entries in the header just like files do.
 
 # Header Intro
-
-## Preamble
 
 The first 0x80 bytes of the header contain size, encryption, and verification information.
 
@@ -45,27 +44,6 @@ For encrypted headers, this section is encrypted using an RSA-1024 scheme.
 * No padding is used. Exponent is 65537.
 * For DiRT Rally 2, the public key is stored in the main game executable.
 
-## Offsets
-
-The second part of the header intro contains offsets to other header parts.
-
-| Start* | End*   |  Length | Description | Notes |
-|:-----|:-----|:--------|-------------|-------|
-| 0x80 | 0x83 | 0x04    | Unknown | |
-| 0x84 | 0x87 | 0x04    | Offset to Header Part 1 | Compressed item metadata |
-| 0x88 | 0x8B | 0x04    | Offset to Header Part 6 | Additional item metadata |
-| 0x8C | 0x8F | 0x04    | Offset to Header Part 2 | Extracted item metadata |
-| 0x90 | 0x93 | 0x04    | Offset to Header Part 7 | Additional item metadata |
-| 0x94 | 0x97 | 0x04    | Offset to Header Part 3 | Filename strings table |
-| 0x98 | 0x9B | 0x04    | Offset to Header Part 4 | Chunk sizes/offsets |
-| 0x9C | 0x9F | 0x04    | Offset to Header Part 5 | Contains size of the archive file, plus other unknown data |
-| 0xA0 | 0xA3 | 0x04    | Offset to Header Part 8 | ??? unknown |
-| 0xA4 | 0xFF | 0x5C    | Unknown chunk of data | |
-
-*Offsets are absolute.
-
-For encrypted headers, this section is encrypted using AES-256. The key is stored in the preamble of the header intro.
-
 ## 0x0004 - Expected hash
 
 The expected hash value is a SHA-256 hash of the following data:
@@ -86,6 +64,27 @@ Don't know what this is for.
 Size of the archive's header. Used in expected header hash calculation.
 
 > NOTE: The end of the header (computed using the Header Size value) seems to fall inside of Header Part 8, which is unknown data.
+
+# Header Intro Table of Contents
+
+The second part of the header intro contains offsets to other header parts.
+
+| Start* | End*   |  Length | Description | Notes |
+|:-----|:-----|:--------|-------------|-------|
+| 0x00 | 0x03 | 0x04    | Unknown | |
+| 0x04 | 0x07 | 0x04    | Offset to Header Part 1 | Compressed item metadata |
+| 0x08 | 0x0B | 0x04    | Offset to Header Part 6 | Additional item metadata |
+| 0x0C | 0x0F | 0x04    | Offset to Header Part 2 | Extracted item metadata |
+| 0x10 | 0x13 | 0x04    | Offset to Header Part 7 | Additional item metadata |
+| 0x14 | 0x17 | 0x04    | Offset to Header Part 3 | Filename strings table |
+| 0x18 | 0x1B | 0x04    | Offset to Header Part 4 | Chunk sizes/offsets |
+| 0x1C | 0x1F | 0x04    | Offset to Header Part 5 | Contains size of the archive file, plus other unknown data |
+| 0x20 | 0x23 | 0x04    | Offset to Header Part 8 | ??? unknown |
+| 0x24 | 0x7F | 0x5C    | Unknown chunk of data | |
+
+*Offsets are relative to the beginning of the table of contents section (0x80).
+
+For encrypted headers, this section is encrypted using AES-256. The key is stored in the preamble of the header intro.
 
 # Header Part 1
 
