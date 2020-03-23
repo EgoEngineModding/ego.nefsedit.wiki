@@ -22,7 +22,7 @@ An "item" is either a file or directory within the archive. Directories don't ha
 
 | Start* | End*   |  Length | Description | Notes |
 |:-----|:-----|:--------|-------------|-------|
-| 0x00 | 0x03 | 0x04    | Magic #     | 4E 65 46 53 (ASCI: "NeFS"); 0x5346654E |
+| 0x00 | 0x03 | 0x04    | Magic #     | 4E 65 46 53 (ASCII: "NeFS"); 0x5346654E |
 | 0x04 | 0x23 | 0x20    | Expected hash SHA-256 value |  |
 | 0x24 | 0x063 | 0x40    | An 256-bit key for AES ECB encryption, stored as a hex ascii string | |
 | 0x64 | 0x67 | 0x04    | Header size | |
