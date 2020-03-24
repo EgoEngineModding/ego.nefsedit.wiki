@@ -43,6 +43,7 @@ For encrypted headers, this section is encrypted using an RSA-1024 scheme.
   * scrambled data -> encrypt with public key -> valid data
 * No padding is used. Exponent is 65537.
 * For DiRT Rally 2, the public key is stored in the main game executable.
+* The rest of the header is encrypted using AES-256. The key is stored in the header intro.
 
 ## 0x0004 - Expected hash
 
@@ -83,8 +84,6 @@ The second part of the header intro contains offsets to other header parts.
 | 0x24 | 0x7F | 0x5C    | Unknown chunk of data | |
 
 *Offsets are relative to the beginning of the table of contents section (0x80).
-
-For encrypted headers, this section is encrypted using AES-256. The key is stored in the preamble of the header intro.
 
 # Header Part 1
 
