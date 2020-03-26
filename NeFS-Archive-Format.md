@@ -167,10 +167,10 @@ Contains entries for each item in the archive. Going with the assumption that th
 
 Contains entries for each item in the archive. It appears these entries are in the same order as part 2 entries (so the index into part 2 can be used to index into part 7 as well). Each item has the following entry:
 
-| Start* | Length | Description |
-|:-------|:-------|:------------|
-| 0x00   | 0x04   | Unknown |
-| 0x04   | 0x04   | Item id |
+| Start* | Length | Description | Notes |
+|:-------|:-------|:------------|:------|
+| 0x00   | 0x04   | Sibling item id | Id of the next item in the same directory. If this is the only item in the directory, or if this is the last item in the directory, the sibling id is equal to this item id. |
+| 0x04   | 0x04   | Item id | |
 
 *Offsets are relative to the start of the item's Part 7 entry.
 
