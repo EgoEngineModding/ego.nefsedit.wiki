@@ -169,7 +169,7 @@ Contains entries for each item in the archive. It appears these entries are in t
 
 | Start* | Length | Description | Notes |
 |:-------|:-------|:------------|:------|
-| 0x00   | 0x04   | Sibling item id | Id of the next item in the same directory. If this is the only item in the directory, or if this is the last item in the directory, the sibling id is equal to this item id. |
+| 0x00   | 0x04   | Sibling item id | Id of the next item in the same directory. If this is the last item in the directory, the sibling id is equal to this item id. |
 | 0x04   | 0x04   | Item id | |
 
 *Offsets are relative to the start of the item's Part 7 entry.
