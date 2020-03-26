@@ -94,7 +94,7 @@ Contains entries for each item (file or directory) in the archive. Each item has
 | 0x00   | 0x08   | Offset to compressed data | |
 | 0x08   | 0x04   | Index into Header Part 2 | Scaled by 0x14 bytes (size of a part 2 entry) to get the offset into part 2 |
 | 0x0c   | 0x04   | Index into Header Part 4 | Scale by 0x04 bytes (size of a part 4 data item) to get the offset into part 4 |
-| 0x10   | 0x04   | Item id/index | |
+| 0x10   | 0x04   | Item id | |
 
 *Offsets are relative to the start of the item's Part 1 entry.
 
@@ -108,7 +108,7 @@ Contains entries for each item in the archive. Each item has the following entry
 | 0x04   | 0x04   | Id of the first child of this item | Only directories can have children |
 | 0x08   | 0x04   | Offset into Header Part 3 where this item's filename/directory name string starts | |
 | 0x0c   | 0x04   | Extracted size of file | Will be 0 for directories |
-| 0x10   | 0x04   | Item id/index | |
+| 0x10   | 0x04   | Item id | |
 
 *Offsets are relative to the start of the item's Part 2 entry.
 
@@ -152,7 +152,7 @@ Part 5 has the following layout:
 
 # Header Part 6
 
-Contains entries for each item in the archive. Each item has the following entry:
+Contains entries for each item in the archive. Going with the assumption that the order here is the same as part 2 entries (so the index into part 2 can be used to index into part 7 as well). Each item has the following entry:
 
 | Start* | Length | Description |
 |:-------|:-------|:------------|
@@ -165,12 +165,12 @@ Contains entries for each item in the archive. Each item has the following entry
 
 # Header Part 7
 
-Contains entries for each item in the archive. Each item has the following entry:
+Contains entries for each item in the archive. It appears these entries are in the same order as part 2 entries (so the index into part 2 can be used to index into part 7 as well). Each item has the following entry:
 
 | Start* | Length | Description |
 |:-------|:-------|:------------|
 | 0x00   | 0x04   | Unknown |
-| 0x04   | 0x04   | Unknown |
+| 0x04   | 0x04   | Item id |
 
 *Offsets are relative to the start of the item's Part 7 entry.
 
