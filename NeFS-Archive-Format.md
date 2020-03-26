@@ -87,20 +87,20 @@ The second part of the header intro contains offsets to other header parts.
 
 # Header Part 1
 
-Contains entries for each item (file or directory) in the archive. Each item has the following entry:
+Contains entries for each item (file or directory) in the archive. Items are sorted by id. Each item has the following entry:
 
 | Start* | Length | Description | Notes |
 |:-------|:-------|:------------|:------|
 | 0x00   | 0x08   | Offset to compressed data | |
-| 0x08   | 0x04   | Index into Header Part 2 | Scaled by 0x14 bytes (size of a part 2 entry) to get the offset into part 2 |
-| 0x0c   | 0x04   | Index into Header Part 4 | Scale by 0x04 bytes (size of a part 4 data item) to get the offset into part 4 |
+| 0x08   | 0x04   | Metadata index | Used to index into parts 2, 6, and 7 |
+| 0x0c   | 0x04   | Index into Header Part 4 | Used to index into part 4 (scale by size of part 4 entry to get offset) |
 | 0x10   | 0x04   | Item id | |
 
 *Offsets are relative to the start of the item's Part 1 entry.
 
 # Header Part 2 
 
-Contains entries for each item in the archive. Each item has the following entry:
+Contains entries for each item in the archive. Entries are ordered by a depth-first traversal of the directory structure with children ordered alphabetically. Each item has the following entry:
 
 | Start* | Length | Description | Notes |
 |:-------|:-------|:------------|:------|
@@ -152,7 +152,7 @@ Part 5 has the following layout:
 
 # Header Part 6
 
-Contains entries for each item in the archive. Going with the assumption that the order here is the same as part 2 entries (so the index into part 2 can be used to index into part 7 as well). Each item has the following entry:
+Contains entries for each item in the archive. Entries are ordered the same as part 2. Each item has the following entry:
 
 | Start* | Length | Description |
 |:-------|:-------|:------------|
@@ -165,7 +165,7 @@ Contains entries for each item in the archive. Going with the assumption that th
 
 # Header Part 7
 
-Contains entries for each item in the archive. It appears these entries are in the same order as part 2 entries (so the index into part 2 can be used to index into part 7 as well). Each item has the following entry:
+Contains entries for each item in the archive. Entries are ordered the same as part 2. Each item has the following entry:
 
 | Start* | Length | Description | Notes |
 |:-------|:-------|:------------|:------|
