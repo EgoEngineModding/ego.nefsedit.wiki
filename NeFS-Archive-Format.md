@@ -145,7 +145,7 @@ Part 5 has the following layout:
 |:-------|:-------|:------------|
 | 0x00   | 0x08   | Total size of NeFS archive |
 | 0x08   | 0x04   | Offset into part 3 for name of archive |
-| 0x0C   | 0x04   | Chunk size - size of data chunks a file is broken up into before each chunk is compressed. |
+| 0x0C   | 0x04   | Offset to first item data |
 
 *Offsets are relative to the start of Header Part 5.
 
