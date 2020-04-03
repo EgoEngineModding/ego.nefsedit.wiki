@@ -180,3 +180,29 @@ Unknown data. Seems to be ignored by the game (at least for car nefs). NeFS Edit
 # Compressed File Data
 
 Contains the compressed chunks of data for each file in the archive.
+
+# Unknown Stuff
+
+Needs research.
+
+Header intro
+0x68 - 0x4 bytes - Potentially constant 0x20000
+0x70 - 0x8 bytes - has "zlib" constant (for DR2 nefs, but not for F1)
+0x78 - 0x8 bytes - unknown
+
+Table of contents
+0x80 - 0x4 bytes - seems to be 1000001 in all the archives I've seen.
+0xA4 - 0x5c bytes - unknown
+
+Part 6
+4 bytes per item, unknown data
+
+Part 8
+All unknown data. NefsEdit was writing this to 0 when replacing files.
+Its unknown how the size of part 8 is determined. We can compute the size of part 8 in an existing archive (subtract part 8 offset from header size).
+But knowing how that value was chosen is unknown.
+
+For game.dat files:
+Appears that parts 6 and 7 do not exist in the header.
+The offset to part 6 is 0.
+The offset to part 7 has a value, but it is a smaller value that lands somewhere earlier in the header (like parts 1/2 i think)
