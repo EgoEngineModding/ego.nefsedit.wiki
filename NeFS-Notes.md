@@ -44,6 +44,10 @@ Directory Id        First child Id      Part 3 offset       Extracted size      
 0x99C3388           0x79                0xFFFFFFFF          0x79
 ```
 
+# Game.dat files
+
+game.dat files are NeFS data files with the header information stored in the game executable.
+
 # Unknown Stuff
 
 Needs research.
