@@ -40,5 +40,6 @@ Example: fr2.nefs -- file name is "fr2"
 
 Header Part 1
 -----------------------------------------------------------
+Directory Id        First child Id      Part 3 offset       Extracted size      Id
 0x99C3388           0x79                0xFFFFFFFF          0x79
 ```
