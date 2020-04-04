@@ -37,5 +37,8 @@ There is another twist. Car archives have a file at the end of the archive that 
 
 ```
 Example: fr2.nefs -- file name is "fr2"
+
+Header Part 1
+-----------------------------------------------------------
 0x99C3388           0x79                0xFFFFFFFF          0x79
 ```
