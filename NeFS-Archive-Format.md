@@ -105,7 +105,7 @@ Contains entries for each item in the archive. Entries are ordered by a depth-fi
 | Start* | Length | Description | Notes |
 |:-------|:-------|:------------|:------|
 | 0x00   | 0x04   | Directory id (id of the item that is the parent of this item) | |
-| 0x04   | 0x04   | Id of the first child of this item | Only directories can have children |
+| 0x04   | 0x04   | Id of the first child of this item | Only directories can have children. If the item has no children, the id is the same as the item's id. The first child id is based on the children being sorted by id, not file name. |
 | 0x08   | 0x04   | Offset into Header Part 3 where this item's filename/directory name string starts | |
 | 0x0c   | 0x04   | Extracted size of file | Will be 0 for directories |
 | 0x10   | 0x04   | Item id | |
@@ -168,7 +168,7 @@ Contains entries for each item in the archive. Entries are ordered the same as p
 
 | Start* | Length | Description | Notes |
 |:-------|:-------|:------------|:------|
-| 0x00   | 0x04   | Sibling item id | Id of the next item in the same directory. If this is the last item in the directory, the sibling id is equal to this item id. |
+| 0x00   | 0x04   | Sibling item id | Id of the next item in the same directory. If this is the last item in the directory, the sibling id is equal to this item id. The sibling id is based on the children being ordered by id, not file name. |
 | 0x04   | 0x04   | Item id | |
 
 *Offsets are relative to the start of the item's Part 7 entry.
