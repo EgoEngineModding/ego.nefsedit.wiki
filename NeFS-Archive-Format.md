@@ -1,6 +1,4 @@
 # Overview
-This is what is currently known about the NeFS format.
-
 The NeFS archive is broken into multiple sections:
 
 | Part | Description |
