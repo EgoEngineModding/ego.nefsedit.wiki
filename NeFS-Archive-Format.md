@@ -83,7 +83,7 @@ The second part of the header intro contains offsets to other header parts.
 | 0x04 | 0x07 | 0x04    | Offset to Header Part 1 | Compressed item metadata |
 | 0x08 | 0x0B | 0x04    | Offset to Header Part 6 | Additional item metadata |
 | 0x0C | 0x0F | 0x04    | Offset to Header Part 2 | Extracted item metadata |
-| 0x10 | 0x13 | 0x04    | Offset to Header Part 7 | Additional item metadata |
+| 0x10 | 0x13 | 0x04    | Offset to Header Part 7 | Sibling item links |
 | 0x14 | 0x17 | 0x04    | Offset to Header Part 3 | Filename strings table |
 | 0x18 | 0x1B | 0x04    | Offset to Header Part 4 | Chunk sizes/offsets |
 | 0x1C | 0x1F | 0x04    | Offset to Header Part 5 | Contains size of the archive file, plus other unknown data |
