@@ -51,13 +51,6 @@ The expected hash value is a SHA-256 hash of the following data:
 
 In other words, this is a hash of the header, without the expected hash.
 
-## 0x0024 - Unkonw hex ascii string
-
-Don't know what this is for.
-
-> 31 30 37 39 32 34 41 30 35 39 45 35 30 38 36 35 44 33 32 39 41 36 30 42 44 30 38 32 37 45 30 45 34 33 36 36 33 37 30 35 30 37 45 39 33 39 31 43 33 31 43 33 43 33 33 36 41 38 43 31 38 36 30 33
-> "107924A059E50865D329A60BD0827E0E4366370507E9391C31C3C336A8C18603"
-
 ## 0x0064 - Header Size
 
 Size of the archive's header. Used in expected header hash calculation.
