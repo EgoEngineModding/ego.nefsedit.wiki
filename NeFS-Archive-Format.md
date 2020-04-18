@@ -19,7 +19,7 @@ An "item" is either a file or directory within the archive. Directories don't ha
 
 # Header Intro
 
-The first 0x80 bytes of the header contain size, encryption, and verification information.
+The header intro contains size, encryption, and verification information.
 
 | Start* | End*   |  Length | Description | Notes |
 |:-----|:-----|:--------|-------------|-------|
@@ -75,22 +75,20 @@ Some known versions in use:
 
 # Header Intro Table of Contents
 
-The second part of the header intro contains offsets to other header parts.
+The table of contents contains offsets to other header parts.
 
-| Start* | End*   |  Length | Description | Notes |
+| Absolute | Relative | Length | Description | Notes |
 |:-----|:-----|:--------|-------------|-------|
-| 0x00 | 0x03 | 0x04    | Unknown | |
-| 0x04 | 0x07 | 0x04    | Offset to Header Part 1 | Compressed item metadata |
-| 0x08 | 0x0B | 0x04    | Offset to Header Part 6 | Additional item metadata |
-| 0x0C | 0x0F | 0x04    | Offset to Header Part 2 | Extracted item metadata |
-| 0x10 | 0x13 | 0x04    | Offset to Header Part 7 | Sibling item links |
-| 0x14 | 0x17 | 0x04    | Offset to Header Part 3 | Filename strings table |
-| 0x18 | 0x1B | 0x04    | Offset to Header Part 4 | Chunk sizes/offsets |
-| 0x1C | 0x1F | 0x04    | Offset to Header Part 5 | Contains size of the archive file, plus other unknown data |
-| 0x20 | 0x23 | 0x04    | Offset to Header Part 8 | ??? unknown |
-| 0x24 | 0x7F | 0x5C    | Unknown chunk of data | |
-
-*Offsets are relative to the beginning of the table of contents section (0x80).
+| 0x80 | 0x00 | 0x04    | Unknown | |
+| 0x84 | 0x04 | 0x04    | Offset to Header Part 1 | Compressed item metadata |
+| 0x88 | 0x08 | 0x04    | Offset to Header Part 6 | Additional item metadata |
+| 0x8C | 0x0C | 0x04    | Offset to Header Part 2 | Extracted item metadata |
+| 0x90 | 0x10 | 0x04    | Offset to Header Part 7 | Sibling item links |
+| 0x94 | 0x14 | 0x04    | Offset to Header Part 3 | Filename strings table |
+| 0x98 | 0x18 | 0x04    | Offset to Header Part 4 | Chunk sizes/offsets |
+| 0x9C | 0x1C | 0x04    | Offset to Header Part 5 | Contains size of the archive file, plus other unknown data |
+| 0xA0 | 0x20 | 0x04    | Offset to Header Part 8 | Unknown |
+| 0xA4 | 0x24 | 0x5C    | Unknown | Padding? |
 
 # Header Part 1
 
