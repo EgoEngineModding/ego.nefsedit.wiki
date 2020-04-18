@@ -1,6 +1,6 @@
 # Overview
 
-NeFS format version 2.0. The NeFS archive is broken into multiple sections:
+The NeFS archive is broken into multiple sections:
 
 | Part | Description |
 |:-----|:------------|
@@ -17,6 +17,8 @@ NeFS format version 2.0. The NeFS archive is broken into multiple sections:
 | Compressed file data | The chunks of compressed data for the files in the archive |
 
 An "item" is either a file or directory within the archive. Directories don't have any compressed data, but have metadata entries in the header just like files do.
+
+An archive can be a single file that contains both the header and data, or the header and data can be split into different files (for example, game.dat files hold item data, but the headers are stored in the game executable).
 
 # Header Intro
 
