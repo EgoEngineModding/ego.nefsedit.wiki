@@ -1,5 +1,6 @@
 # Overview
-The NeFS archive is broken into multiple sections:
+
+NeFS format version 2.0. The NeFS archive is broken into multiple sections:
 
 | Part | Description |
 |:-----|:------------|
