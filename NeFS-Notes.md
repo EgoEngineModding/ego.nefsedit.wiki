@@ -53,13 +53,12 @@ game.dat files are NeFS data files with the header information stored in the gam
 Needs research.
 
 Header intro
-0x68 - 0x4 bytes - Potentially constant 0x20000
-0x70 - 0x8 bytes - has "zlib" constant (for DR2 nefs, but not for F1)
-0x78 - 0x8 bytes - unknown
+* 0x70 - 0x8 bytes - has "zlib" constant (for DR2 nefs, but not for F1)
+* 0x78 - 0x8 bytes - unknown
 
 Table of contents
-0x80 - 0x4 bytes - seems to be 1000001 in all the archives I've seen.
-0xA4 - 0x5c bytes - unknown
+* 0x80 - 0x4 bytes - seems to be 1000001 in all the archives I've seen.
+* 0xA4 - 0x5c bytes - unknown
 
 Part 6
 4 bytes per item, unknown data
