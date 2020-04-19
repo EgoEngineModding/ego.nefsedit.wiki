@@ -30,7 +30,7 @@ The header intro contains size, encryption, and verification information.
 | 0x04 | 0x23 | 0x20    | Expected hash SHA-256 value |  |
 | 0x24 | 0x063 | 0x40    | An 256-bit key for AES ECB encryption, stored as a hex ascii string | |
 | 0x64 | 0x67 | 0x04    | Header size | |
-| 0x68 | 0x6B | 0x04    | NeFS version | |
+| 0x68 | 0x6B | 0x04    | NeFS version | Major.Minor.Patch probably |
 | 0x6C | 0x6F | 0x04    | Number of items in the archive | |
 | 0x70 | 0x77 | 0x08    | Unknown | Potentially constant 7F 55 12 00 7A 6C 69 62; last four bytes are "zlib" |
 | 0x78 | 0x7F | 0x08    | Unknown | |
@@ -59,22 +59,6 @@ In other words, this is a hash of the header, without the expected hash.
 Size of the archive's header. Used in expected header hash calculation.
 
 > NOTE: The end of the header (computed using the Header Size value) seems to fall inside of Header Part 8, which is unknown data.
-
-## 0x0068 - NeFS Version
-
-The version of the NeFS format being used. Potentially a Major.Minor.Patch format.
-
-Some known versions in use:
-
-| Game | Version |
-|:-----|:--------|
-| Dirt 3 | 0x10501 (according to the miek/dirt3-modding github, although at a different offset) |
-| Grid 2 | 0x10600 |
-| DR1 | 0x10600 |
-| F12017/2018 | 0x10600 |
-| Grid 2019 | 0x10600 |
-| D4 | 0x20000 |
-| DR2 | 0x20000 |
 
 # Header Intro Table of Contents
 
