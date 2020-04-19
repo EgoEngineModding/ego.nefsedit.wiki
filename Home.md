@@ -14,11 +14,11 @@ Games using NeFS archives in some capacity:
 
 | Game | Version |
 |:-----|:--------|
-| Dirt 3 | 0x10501 |
-| DiRT Rally | 0x10600 |
-| F1 2017 | 0x10600 |
-| F1 2018 | 0x10600 |
-| Grid 2 | 0x10600 |
-| Grid 2019 | 0x10600 |
-| DiRT 4 | 0x20000 |
-| DiRT Rally 2 | 0x20000 |
+| Dirt 3 | 1.5.1 |
+| DiRT Rally | 1.6 |
+| F1 2017 | 1.6 |
+| F1 2018 | 1.6 |
+| Grid 2 | 1.6 |
+| Grid 2019 | 1.6 |
+| DiRT 4 | 2.0 |
+| DiRT Rally 2 | 2.0 |
