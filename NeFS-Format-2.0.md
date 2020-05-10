@@ -158,12 +158,17 @@ Each entry has the following layout:
 
 | Start* | Length | Description |
 |:-------|:-------|:------------|
-| 0x00   | 0x01   | Unknown |
-| 0x01   | 0x01   | Unknown |
-| 0x02   | 0x01   | Unknown |
+| 0x00   | 0x02   | Volume (?) |
+| 0x02   | 0x01   | Flags (bitfield) |
 | 0x03   | 0x01   | Unknown |
 
 *Offsets are relative to the start of the item's Part 6 entry.
+
+## Flags
+
+| Value | Description |
+|:------|:------------|
+| ??? | Unknown |
 
 # Header Part 7
 
