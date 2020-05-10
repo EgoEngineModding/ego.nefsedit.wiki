@@ -79,20 +79,28 @@ The table of contents contains offsets to other header parts.
 
 # Header Part 1
 
-Contains entries for each item (file or directory) in the archive. Items are sorted by id. Each item has the following entry:
+* Contains entries for each item (file or directory) in the archive.
+* Items are not guaranteed to be sorted by id.
+* The number of entries in part 1 is equal to the number of items specified in the header intro.
+* It is possible to have duplicates (multiple entries with the same id).
+
+Each entry has the following layout:
 
 | Start* | Length | Description | Notes |
 |:-------|:-------|:------------|:------|
 | 0x00   | 0x08   | Offset to compressed data | |
-| 0x08   | 0x04   | Metadata index | Used to index into parts 2, 6, and 7 |
-| 0x0c   | 0x04   | Index into Header Part 4 | Used to index into part 4 (scale by size of part 4 entry to get offset) |
+| 0x08   | 0x04   | Index Part 2 | Used to index into parts 2 and 7 |
+| 0x0c   | 0x04   | Index Part 4 | Used to index into part 4 |
 | 0x10   | 0x04   | Item id | |
 
 *Offsets are relative to the start of the item's Part 1 entry.
 
 # Header Part 2 
 
-Contains entries for each item in the archive. Entries are ordered by a depth-first traversal of the directory structure with children ordered alphabetically. Each item has the following entry:
+* Entries are ordered by a depth-first traversal of the directory structure with children ordered alphabetically.
+* The number of entries are not guaranteed to be the same as part 1.
+
+Each entry has the following layout:
 
 | Start* | Length | Description | Notes |
 |:-------|:-------|:------------|:------|
@@ -143,7 +151,10 @@ Part 5 has the following layout:
 
 # Header Part 6
 
-Contains entries for each item in the archive. Entries are ordered the same as part 2. Each item has the following entry:
+* Contains the same number of entries as part 1.
+* Entries are ordered the same as part 1. 
+
+Each entry has the following layout:
 
 | Start* | Length | Description |
 |:-------|:-------|:------------|
@@ -156,7 +167,10 @@ Contains entries for each item in the archive. Entries are ordered the same as p
 
 # Header Part 7
 
-Contains entries for each item in the archive. Entries are ordered the same as part 2. Each item has the following entry:
+* Contains the same number of entries as part 2.
+* Entries are ordered the same as part 2.
+
+Each entry has the following layout:
 
 | Start* | Length | Description | Notes |
 |:-------|:-------|:------------|:------|
