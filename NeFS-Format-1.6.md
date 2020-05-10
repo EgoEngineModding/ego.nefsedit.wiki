@@ -135,7 +135,10 @@ Each entry has the following layout:
 | 0x2   | isDirectory |
 | 0x4   | isDuplicated |
 | 0x8   | isCacheable |
+| 0x10  | Unknown |
 | 0x20  | isPatched |
+| 0x40  | Unknown |
+| 0x80  | Unknown |
 
 # Header Part 7
 
