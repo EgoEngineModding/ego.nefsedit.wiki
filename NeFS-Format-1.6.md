@@ -41,6 +41,7 @@ The table of contents contains offsets to other header parts.
 * Contains entries for each item (file or directory) in the archive.
 * Items are not guaranteed to be sorted by id.
 * The number of entries in part 1 is equal to the number of items specified in the header intro.
+* It is possible to have duplicates (multiple entries with the same id).
 
 Each entry has the following layout:
 
