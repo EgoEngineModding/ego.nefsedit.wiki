@@ -25,7 +25,10 @@ The table of contents contains offsets to other header parts.
 
 | Absolute | Relative | Length | Description | Notes |
 |:-----|:-----|:--------|-------------|-------|
-| 0x80 | 0x00 | 0x08    | Unknown | |
+| 0x80 | 0x00 | 0x02    | Number of volumes | |
+| 0x82 | 0x02 | 0x02    | Hash block size | This is the low 16-bits of a 32-bit value. |
+| 0x84 | 0x04 | 0x02    | Block size | The size of chunks to split data up into before transforming the chunks. This is the low 16-bits of a 32-bit value. |
+| 0x86 | 0x06 | 0x02    | Split size | This is the low 16-bits of a 32-bit value. |
 | 0x88 | 0x08 | 0x04    | Offset to Header Part 1 | Compressed item metadata |
 | 0x8C | 0x0C | 0x04    | Offset to Header Part 6 | Additional item metadata |
 | 0x90 | 0x10 | 0x04    | Offset to Header Part 2 | Extracted item metadata |
