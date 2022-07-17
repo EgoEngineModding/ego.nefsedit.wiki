@@ -26,9 +26,9 @@ The table of contents contains offsets to other header parts.
 | Absolute | Relative | Length | Description | Notes |
 |:-----|:-----|:--------|-------------|-------|
 | 0x80 | 0x00 | 0x02    | Number of volumes | Usage unknown |
-| 0x82 | 0x02 | 0x02    | Hash block size | The size of each block of data whose hash is stored in part 8. This is the low 16-bits of a 32-bit value. |
-| 0x84 | 0x04 | 0x02    | Block size | The size of chunks to split data up into before transforming the chunks. This is the low 16-bits of a 32-bit value. |
-| 0x86 | 0x06 | 0x02    | Split size | Usage unknown. This is the low 16-bits of a 32-bit value. |
+| 0x82 | 0x02 | 0x02    | Hash block size | Archive file data is split into blocks of this sized and hashed. Hashes are stored in part 8. This is the high 16-bits of a 32-bit value. |
+| 0x84 | 0x04 | 0x02    | Block size | The size of chunks to split data up into before transforming the chunks. This is the high 16-bits of a 32-bit value. |
+| 0x86 | 0x06 | 0x02    | Split size | Usage unknown. This is the high 16-bits of a 32-bit value. |
 | 0x88 | 0x08 | 0x04    | Offset to Header Part 1 | Compressed item metadata |
 | 0x8C | 0x0C | 0x04    | Offset to Header Part 6 | Additional item metadata |
 | 0x90 | 0x10 | 0x04    | Offset to Header Part 2 | Extracted item metadata |
@@ -36,7 +36,7 @@ The table of contents contains offsets to other header parts.
 | 0x98 | 0x18 | 0x04    | Offset to Header Part 3 | Filename strings table |
 | 0x9C | 0x1C | 0x04    | Offset to Header Part 4 | Chunk sizes/offsets |
 | 0xA0 | 0x20 | 0x04    | Offset to Header Part 5 | Contains size of the archive file, plus other unknown data |
-| 0xA4 | 0x24 | 0x04    | Offset to Header Part 8 | Unknown |
+| 0xA4 | 0x24 | 0x04    | Offset to Header Part 8 | Data hashes. |
 | 0xA8 | 0x28 | 0x58    | Unknown | Padding? |
 
 # Header Part 1
@@ -88,7 +88,7 @@ An item's data can be comprised of multiple chunks of data. Each chunk of data f
 |:-------|:-------|:------------|
 | 0x00 | 0x04  | Cumulative block size |
 | 0x04 | 0x02  | Transformation type |
-| 0x06 | 0x02  | Checksum (crc16 maybe) or simple checksum |
+| 0x06 | 0x02  | Unknown, checksum (crc16 maybe) or simple checksum? |
 
 *Offsets are relative to the start of the data chunk entry.
 
@@ -109,8 +109,8 @@ Part 5 has the following layout:
 
 | Start* | Length | Description |
 |:-------|:-------|:------------|
-| 0x00   | 0x08   | Total size of NeFS archive |
-| 0x08   | 0x04   | Offset into part 3 for name of archive |
+| 0x00   | 0x08   | Total size of file data |
+| 0x08   | 0x04   | Offset into part 3 for name of file that contains the file data |
 | 0x0C   | 0x04   | Offset to first item data |
 
 *Offsets are relative to the start of Header Part 5.
@@ -159,4 +159,6 @@ Each entry has the following layout:
 
 # Header Part 8
 
-Unknown data. Seems to be ignored by the game.
+File data in the archive is split up using the hash block size specified in the header table of contents, then hashed using SHA-256.
+
+There is extra data at the end which appear to be more hashes, but it is currently unknown what this data is.
