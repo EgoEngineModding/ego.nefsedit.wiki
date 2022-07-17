@@ -50,7 +50,7 @@ For DiRT Rally 2, game.dat files are NeFS data files with the header information
 
 Different games have different variations of this (DiRT Rally has game.bin, Grid 2 has dr.nic, etc.). The header information is stored in the game's executable, and the data is stored in a separate file.
 
-The header in the executable is split up into two parts. Parts 1 through 5 are stored together like normal somewhere in the exe. Part 6 and 7 are stored in a different section of the exe (in the ".data" section). It's possible for some games to have multiple game.dat files.
+The header in the executable is split up into two parts. Parts 1 through 5 (along with part 8) are stored together like normal somewhere in the exe. Part 6 and 7 are stored in a different section of the exe (in the ".data" section). It's possible for some games to have multiple game.dat files.
 
 So the executable layout is something like this:
 
