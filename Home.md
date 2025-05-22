@@ -18,6 +18,7 @@ Games using NeFS archives in some capacity:
 | 2009 | Dirt 2 | 1.5.1 |
 | 2009 | Operation Flashpoint: Dragon Rising | 1.3.0 |
 | 2010 | F1 2010 | 1.5.1 |
+| 2011 | Operation Flashpoint: Red River | 1.3.0 |
 | 2011 | Dirt 3 | 1.5.1 |
 | 2011 | F1 2011 | 1.5.1 |
 | 2012 | Dirt Showdown | 1.6.0 |
