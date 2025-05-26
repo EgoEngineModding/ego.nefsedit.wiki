@@ -2,9 +2,11 @@
 
 Documentation and notes for the NeFS file format.
 
-[NeFS Format (v2.0)](https://github.com/victorbush/ego.nefsedit/wiki/NeFS-Format-2.0)
+[010 Editor Binary Templates](https://github.com/EgoEngineModding/Ego-Engine-Modding/tree/master/src/010%20Templates)
 
 [NeFS Format (v1.6)](https://github.com/victorbush/ego.nefsedit/wiki/NeFS-Format-1.6)
+
+[NeFS Format (v2.0)](https://github.com/victorbush/ego.nefsedit/wiki/NeFS-Format-2.0)
 
 [NeFS Notes](https://github.com/victorbush/ego.nefsedit/wiki/NeFS-Notes)
 
@@ -14,8 +16,9 @@ Games using NeFS archives in some capacity:
 
 | Year | Game | Version |
 |:-----|:-----|--------:|
-| 2008 | RD:Grid | 1.4.0 |
-| 2009 | Dirt 2 | 1.5.1 |
+| 2007 | Colin McRae: Dirt | 0.1.0<br/>0.2.0 |
+| 2008 | Race Driver: Grid | 1.3.0<br/>1.4.0 |
+| 2009 | Dirt 2 | 1.5.0<br/>1.5.1 |
 | 2009 | Operation Flashpoint: Dragon Rising | 1.3.0 |
 | 2010 | F1 2010 | 1.5.1 |
 | 2011 | Operation Flashpoint: Red River | 1.3.0 |
