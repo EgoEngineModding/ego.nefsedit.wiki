@@ -26,6 +26,7 @@ Games using NeFS archives in some capacity:
 | 2011 | F1 2011 | 1.5.1 |
 | 2012 | Dirt Showdown | 1.6.0 |
 | 2012 | F1 2012 | 1.5.1 |
+| 2012 | F1 Race Stars | 1.5.1 |
 | 2013 | Grid 2 | 1.6.0 |
 | 2013 | F1 2013 | 1.6.0 |
 | 2014 | Grid Autosport | 1.6.0 |
