@@ -31,6 +31,7 @@ Games using NeFS archives in some capacity:
 | 2013 | F1 2013 | 1.6.0 |
 | 2014 | Grid Autosport | 1.6.0 |
 | 2014 | F1 2014 | 1.6.0 |
+| 2014 | Toybox Turbos | 1.6.0 |
 | 2015 | F1 2015 | 1.6.0 |
 | 2015 | DiRT Rally | 1.6.0 |
 | 2016 | F1 2016 | 1.6.0 |
